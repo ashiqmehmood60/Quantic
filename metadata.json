@@ -1,0 +1,6 @@
+{
+  "name": "QuantIQ",
+  "description": "AI-powered quantitative reasoning, mental calculation, and logic training game.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

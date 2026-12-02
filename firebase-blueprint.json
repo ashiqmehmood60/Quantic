@@ -1,0 +1,127 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated student profile, level, XP, coins, streaks, best scores, and achievements.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "username": { "type": "string", "description": "Student display name." },
+        "avatarId": { "type": "string", "description": "Selected avatar identifier." },
+        "xp": { "type": "integer", "description": "Total experience points earned." },
+        "coins": { "type": "integer", "description": "Total coins earned." },
+        "level": { "type": "integer", "description": "Current player level." },
+        "streakDays": { "type": "integer", "description": "Consecutive daily streak count." },
+        "lastPlayedDate": { "type": "string", "description": "ISO date string (YYYY-MM-DD) of last completed game." },
+        "gamesPlayed": { "type": "integer", "description": "Total completed games." },
+        "totalCorrect": { "type": "integer", "description": "Total questions answered correctly." },
+        "totalAnswered": { "type": "integer", "description": "Total questions answered." },
+        "dailyChallengeDate": { "type": "string", "description": "ISO date of last completed daily challenge." },
+        "dailyChallengeDone": { "type": "boolean", "description": "Whether today's daily challenge is complete." },
+        "weeklyChallengeCount": { "type": "integer", "description": "Games completed toward weekly challenge." },
+        "weeklyXp": { "type": "integer", "description": "XP earned in the current week." },
+        "weeklyTrend": { "type": "array", "description": "7-day XP buckets." },
+        "unlockedAchievements": { "type": "array", "description": "List of unlocked achievement badge IDs." },
+        "bestSequence": { "type": "integer", "description": "Personal best score in Number Sequence." },
+        "bestSpeed": { "type": "integer", "description": "Personal best score in Speed Math." },
+        "bestLogic": { "type": "integer", "description": "Personal best score in Logical Reasoning." },
+        "bestPercent": { "type": "integer", "description": "Personal best score in Percentage & Ratio." },
+        "bestData": { "type": "integer", "description": "Personal best score in Data Interpretation." },
+        "bestMissions": { "type": "integer", "description": "Personal best score in Real-Life Math Missions." },
+        "lastModePlayed": { "type": "string", "description": "Most recently played game mode ID." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp of creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp of last update." }
+      },
+      "required": ["userId", "username", "avatarId", "xp", "coins", "level", "streakDays", "gamesPlayed", "totalCorrect", "totalAnswered", "createdAt", "updatedAt"]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Public non-PII leaderboard summary for a player.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "username": { "type": "string" },
+        "avatarId": { "type": "string" },
+        "xp": { "type": "integer" },
+        "level": { "type": "integer" },
+        "streakDays": { "type": "integer" },
+        "accuracyPercent": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "username", "avatarId", "xp", "level", "streakDays", "accuracyPercent", "updatedAt"]
+    },
+    "TopicStat": {
+      "title": "TopicStat",
+      "description": "Per-topic adaptive learning performance and difficulty state.",
+      "type": "object",
+      "properties": {
+        "topicId": { "type": "string" },
+        "difficulty": { "type": "string" },
+        "answered": { "type": "integer" },
+        "correct": { "type": "integer" },
+        "totalTimeMs": { "type": "integer" },
+        "consecutiveCorrect": { "type": "integer" },
+        "consecutiveWrong": { "type": "integer" },
+        "bestScore": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["topicId", "difficulty", "answered", "correct", "totalTimeMs", "consecutiveCorrect", "consecutiveWrong", "bestScore", "updatedAt"]
+    },
+    "GameSession": {
+      "title": "GameSession",
+      "description": "Completed game session summary record.",
+      "type": "object",
+      "properties": {
+        "modeId": { "type": "string" },
+        "difficulty": { "type": "string" },
+        "totalQuestions": { "type": "integer" },
+        "correctCount": { "type": "integer" },
+        "wrongCount": { "type": "integer" },
+        "score": { "type": "integer" },
+        "xpEarned": { "type": "integer" },
+        "coinsEarned": { "type": "integer" },
+        "avgResponseMs": { "type": "integer" },
+        "accuracyPercent": { "type": "integer" },
+        "playedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["modeId", "difficulty", "totalQuestions", "correctCount", "wrongCount", "score", "xpEarned", "coinsEarned", "avgResponseMs", "accuracyPercent", "playedAt"]
+    },
+    "MistakeRecord": {
+      "title": "MistakeRecord",
+      "description": "Recorded incorrect answer for AI Tutor mistake analysis.",
+      "type": "object",
+      "properties": {
+        "topic": { "type": "string" },
+        "modeId": { "type": "string" },
+        "questionText": { "type": "string" },
+        "userAnswer": { "type": "string" },
+        "correctAnswer": { "type": "string" },
+        "explanation": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["topic", "modeId", "questionText", "userAnswer", "correctAnswer", "explanation", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private student profile and game progress."
+    },
+    "/leaderboard/{userId}": {
+      "schema": { "$ref": "#/entities/LeaderboardEntry" },
+      "description": "Public non-PII leaderboard entries."
+    },
+    "/users/{userId}/topic_stats/{topicId}": {
+      "schema": { "$ref": "#/entities/TopicStat" },
+      "description": "Adaptive learning statistics per quantitative topic."
+    },
+    "/users/{userId}/sessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/GameSession" },
+      "description": "Historical game session logs for progress tracking."
+    },
+    "/users/{userId}/mistakes/{mistakeId}": {
+      "schema": { "$ref": "#/entities/MistakeRecord" },
+      "description": "Recent mistakes used by the AI Tutor to detect recurring errors."
+    }
+  }
+}

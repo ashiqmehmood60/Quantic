@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">QuantIQ</string>
+    <string name="app_tagline">Train Your Brain. Challenge Your Limits.</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_play">Play</string>
+    <string name="nav_tutor">AI Tutor</string>
+    <string name="nav_progress">Progress</string>
+    <string name="nav_profile">Profile</string>
+    <string name="sign_in_google">Sign in with Google</string>
+    <string name="sign_in_subtitle">Sync your XP, adaptive skill profile, streaks, and global rank across devices.</string>
+</resources>
